@@ -1,8 +1,12 @@
-# BlocksTV v0.9.2
+# BlocksTV v0.9.3
 
 Puzzle a blocchi per **Android TV**, derivato dalla base stabile v0.8.
 La v0.9 cambia solo branding e compatibilità dei controlli: il motore, i punteggi,
 le rotazioni, le collisioni, i livelli e la curva di gravità restano identici.
+
+## Novità v0.9.3
+
+Aggiunta la lingua greca, inclusi i pulsanti della Home, grazie alla traduzione di [VasilisKos](https://github.com/VasilisKos). Version code: 12.
 
 ## Novità v0.9.2
 
@@ -14,7 +18,7 @@ Interfaccia in inglese e italiano secondo la lingua del sistema, inclusi PLAY/EX
 
 ## Download
 
-[Scarica BlocksTV v0.9.2 per Android TV (APK firmato)](https://github.com/22pumba22/BlocksTV/releases/download/v0.9.2/BlocksTV_v0.9.2_release.apk)
+[Scarica BlocksTV v0.9.3 per Android TV (APK firmato)](https://github.com/22pumba22/BlocksTV/releases/download/v0.9.3/BlocksTV_v0.9.3_release.apk)
 
 Versione preliminare.
 
@@ -97,7 +101,7 @@ gradlew.bat assembleDebug
 ```
 
 APK generato: `app/build/outputs/apk/debug/app-debug.apk`.
-Versione `0.9`, version code `9`, compile / target SDK `35`.
+Versione `0.9.3`, version code `12`, compile / target SDK `35`.
 L'APK debug è destinato al collaudo; una pubblicazione richiede la propria firma release.
 
 ## Modifiche e verifiche

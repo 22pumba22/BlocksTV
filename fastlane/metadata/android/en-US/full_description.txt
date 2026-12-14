@@ -6,7 +6,7 @@ Features:
 - Score, cleared lines, level and next-piece preview
 - TV remote, D-pad and left analog stick controls
 - Pause, restart and an exit confirmation dialog
-- No ads, analytics or accounts. Play offline. The online top 10 uses the network when opened and at game over. Only on confirmation are your public nickname, score, lines, level and a random game ID sent to Cloudflare.
+- No ads, analytics or accounts. Play offline. The online top 10 uses the network when opened, at game over and to check your best offline score when reconnected. Only on confirmation are your public nickname, score, lines, level and a random game ID sent to Cloudflare.
 
 Controls:
 Left / Right: move

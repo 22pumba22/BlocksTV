@@ -1,0 +1,1 @@
+New world leaderboard with keyboard, backspace and exit confirmation. Submit your best offline score when back online.

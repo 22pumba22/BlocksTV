@@ -1,6 +1,6 @@
-# BlocksTV v1.0 (in prova)
+# BlocksTV v1.1 (in prova)
 
-La classifica mondiale si consulta dalla Home e viene controllata a fine partita. Se rientri nei primi 10, scegli un nome pubblico con le frecce e premi OK per pubblicare oppure Indietro per saltare. Si può giocare offline. Il Worker Cloudflare riceve solo alla conferma nome, punti, linee, livello e ID casuale della partita. La data è UTC.
+La classifica mondiale si consulta dalla Home e viene controllata a fine partita. Se rientri nei primi 10, usa le frecce e OK sulla tastiera a schermo. Cancella elimina un carattere. Pubblica invia il risultato. HOME o Indietro chiede conferma prima di rinunciare. Il miglior risultato offline viene conservato sul dispositivo e ricontrollato dalla Home quando la connessione ritorna. Si può giocare offline. Il Worker Cloudflare riceve solo alla conferma nome, punti, linee, livello e ID casuale della partita. La data è UTC.
 
 Puzzle a blocchi per **Android TV**, derivato dalla base stabile v0.8.
 La v0.9 cambia solo branding e compatibilità dei controlli: il motore, i punteggi,

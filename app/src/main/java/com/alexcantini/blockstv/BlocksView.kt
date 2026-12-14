@@ -39,7 +39,7 @@ class BlocksView(
     }
 
     private var screen = Screen.HOME
-    private val board = Leaderboard(this)
+    private val board = Leaderboard(this, { screen == Screen.HOME }, ::goHomeFromGame)
     private var homeSelection = 0
     private var selectedLevel = 6
     private var engine: GameEngine? = null
@@ -127,9 +127,15 @@ class BlocksView(
         // Niente loop di redraw a 60 fps. La view viene invalidata solo quando cambia qualcosa.
     }
 
+    override fun onWindowFocusChanged(hasWindowFocus: Boolean) {
+        super.onWindowFocusChanged(hasWindowFocus)
+        board.foreground(hasWindowFocus)
+    }
+
     override fun onDetachedFromWindow() {
         stopAllScheduledInput()
         removeCallbacks(gravityRunnable)
+        board.foreground(false)
         board.close()
         super.onDetachedFromWindow()
     }
@@ -503,7 +509,10 @@ class BlocksView(
 
         if (board.visible) {
             if (isExitKey(keyCode) || keyCode == KeyEvent.KEYCODE_BUTTON_R2) {
-                if (firstPress) board.close()
+                if (firstPress && keyCode == KeyEvent.KEYCODE_BUTTON_R2) {
+                    if (!gamepadR2TriggerHeld && !gamepadR2KeyHeld) board.back()
+                    gamepadR2KeyHeld = true
+                } else if (firstPress) board.back()
             } else board.key(keyCode, firstPress)
             return true
         }
@@ -516,6 +525,7 @@ class BlocksView(
                 }
                 Screen.LEVEL_PICKER -> {
                     screen = Screen.HOME
+                    board.checkPending()
                     invalidate()
                     return true
                 }
@@ -742,7 +752,7 @@ class BlocksView(
     fun handleGenericMotionEvent(event: MotionEvent): Boolean {
         val isGamepad = (event.source and android.view.InputDevice.SOURCE_GAMEPAD) == android.view.InputDevice.SOURCE_GAMEPAD ||
             (event.source and android.view.InputDevice.SOURCE_JOYSTICK) == android.view.InputDevice.SOURCE_JOYSTICK
-        if (!isGamepad || screen != Screen.GAME) return false
+        if (!isGamepad || (screen != Screen.GAME && !board.visible)) return false
 
         // Mappatura verificata sul VA-003 in modalità 3:
         // L2 arriva sull'asse BRAKE, R2 sull'asse GAS.
@@ -753,7 +763,7 @@ class BlocksView(
 
         if (l2 > 0.50f && !gamepadL2TriggerHeld) {
             gamepadL2TriggerHeld = true
-            if (!gamepadL2KeyHeld && !exitDialog && engine?.gameOver != true) togglePause()
+            if (!board.visible && !gamepadL2KeyHeld && !exitDialog && engine?.gameOver != true) togglePause()
             handled = true
         } else if (l2 < 0.25f && gamepadL2TriggerHeld) {
             gamepadL2TriggerHeld = false
@@ -773,7 +783,7 @@ class BlocksView(
     }
 
     private fun handleGamepadExit() {
-        if (board.visible) return board.close()
+        if (board.visible) return board.back()
         if (screen != Screen.GAME) return
         if (engine?.gameOver == true) {
             goHomeFromGame()
@@ -830,6 +840,7 @@ class BlocksView(
         stopAllScheduledInput()
         removeCallbacks(gravityRunnable)
         screen = Screen.HOME
+        board.checkPending()
         engine = null
         paused = false
         exitDialog = false

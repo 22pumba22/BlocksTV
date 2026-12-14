@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.1 — Classifica mondiale
+
+- TOP 10 online facoltativa con nome, punti, linee e data.
+- Tastiera per telecomando e gamepad con cancellazione e conferma di uscita.
+- Recupero del miglior risultato offline quando torna la connessione.
+- Colonne LINEE e DATA centrate nelle due viste in italiano, inglese e greco.
+
+## 0.9.3 — Lingua greca
+
+Traduzione greca di [VasilisKos](https://github.com/VasilisKos).
+
+## 0.9.2 — Legenda inglese
+
+PAUSE indica il comando e PAUSED lo stato di pausa.
+
+## 0.9.1 — Lingue e diagnostica
+
+Interfaccia italiana e inglese. Rimossi i log dei tasti.
+
 ## 0.9 — Branding e compatibilità
 
 Derivazione separata della base stabile 0.8.

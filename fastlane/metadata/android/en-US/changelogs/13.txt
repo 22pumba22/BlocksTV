@@ -1,0 +1,1 @@
+Optional global top 10 with nickname entry using your remote or gamepad.

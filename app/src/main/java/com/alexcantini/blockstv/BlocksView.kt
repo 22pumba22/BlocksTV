@@ -39,6 +39,7 @@ class BlocksView(
     }
 
     private var screen = Screen.HOME
+    private val board = Leaderboard(this)
     private var homeSelection = 0
     private var selectedLevel = 6
     private var engine: GameEngine? = null
@@ -77,6 +78,7 @@ class BlocksView(
             val e = engine ?: return
             if (!isGameActive() || softDropHeld || e.gameOver) return
             e.stepDown()
+            if (e.gameOver) board.open(e)
             invalidate()
             if (!e.gameOver && isGameActive()) {
                 postDelayed(this, e.gravityDelayMs().toLong())
@@ -90,6 +92,7 @@ class BlocksView(
             val e = engine ?: return
             if (!e.gameOver) {
                 e.softDropStep()
+                if (e.gameOver) board.open(e)
                 invalidate()
             }
             if (!e.gameOver && softDropHeld && isGameActive()) {
@@ -106,6 +109,7 @@ class BlocksView(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
+        if (board.visible) return board.draw(canvas)
         when (screen) {
             // Home v0.8: niente griglia, tinta, dimming o altri layer dietro/sopra lo sfondo.
             // Disegniamo direttamente l'immagine approvata.
@@ -126,6 +130,7 @@ class BlocksView(
     override fun onDetachedFromWindow() {
         stopAllScheduledInput()
         removeCallbacks(gravityRunnable)
+        board.close()
         super.onDetachedFromWindow()
     }
 
@@ -155,36 +160,29 @@ class BlocksView(
         // Render diretto dell'immagine, senza usare il Paint condiviso dal gameplay.
         c.drawBitmap(homeBitmap, src, dst, homePaint)
 
-        if (resources.getString(R.string.ui_language) != "it") {
-            drawHomeLabel(c, resources.getString(R.string.play), 0.533f)
-            drawHomeLabel(c, resources.getString(R.string.exit), 0.703f)
-        }
-
-        // Evidenziamo solo il pulsante selezionato senza ridisegnare la grafica.
-        // Coordinate normalizzate sulla composizione 16:9 dell'immagine approvata.
-        val playRect = RectF(width * 0.325f, height * 0.453f, width * 0.662f, height * 0.600f)
-        val exitRect = RectF(width * 0.325f, height * 0.619f, width * 0.662f, height * 0.767f)
-        val selected = if (homeSelection == 0) playRect else exitRect
-
-        paint.style = Paint.Style.STROKE
-        paint.strokeWidth = (height * 0.006f).coerceAtLeast(4f)
-        paint.color = Color.WHITE
-        c.drawRoundRect(selected, height * 0.025f, height * 0.025f, paint)
-        paint.style = Paint.Style.FILL
-    }
-
-    private fun drawHomeLabel(c: Canvas, label: String, centerY: Float) {
-        val r = RectF(width * 0.448f, height * (centerY - 0.046f),
-            width * 0.613f, height * (centerY + 0.046f))
+        val labels = listOf(R.string.play, R.string.board, R.string.exit)
+        val accents = listOf(cyan, Color.rgb(255, 195, 59), Color.rgb(245, 92, 161))
+        val radius = height * .023f
         paint.style = Paint.Style.FILL
         paint.color = Color.rgb(2, 5, 17)
-        c.drawRoundRect(r, height * 0.014f, height * 0.014f, paint)
-        textPaint.textAlign = Paint.Align.CENTER
-        textPaint.textSize = height * 0.063f
-        textPaint.color = white
-        textPaint.setShadowLayer(height * 0.009f, 0f, 0f, cyan)
-        c.drawText(label, r.centerX(), centeredBaseline(r.centerY(), textPaint), textPaint)
-        textPaint.clearShadowLayer()
+        c.drawRoundRect(RectF(width*.302f, height*.426f, width*.686f, height*.802f), radius, radius, paint)
+        labels.forEachIndexed { index, label ->
+            val y = height * (.494f + index * .12f)
+            val r = RectF(width*.319f, y-height*.05f, width*.669f, y+height*.05f)
+            val active = index == homeSelection
+            paint.style = Paint.Style.FILL
+            paint.color = if (active) accents[index] else panel
+            c.drawRoundRect(r, radius, radius, paint)
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = height * if (active) .005f else .002f
+            paint.color = if (active) white else accents[index]
+            c.drawRoundRect(r, radius, radius, paint)
+            textPaint.textAlign = Paint.Align.CENTER
+            textPaint.color = if (active) bg else white
+            textPaint.textSize = min(height*.055f, width*.044f)
+            c.drawText(resources.getString(label), r.centerX(), centeredBaseline(y, textPaint), textPaint)
+        }
+        paint.style = Paint.Style.FILL
     }
 
     private fun drawLogo(c: Canvas, cx: Float, baselineTop: Float, size: Float) {
@@ -503,6 +501,12 @@ class BlocksView(
         if (keyCode == KeyEvent.KEYCODE_BACK && SystemClock.uptimeMillis() - lastTclExitTime < 500L) return true
         if (keyCode == TCL_EXIT_KEYCODE && firstPress) lastTclExitTime = SystemClock.uptimeMillis()
 
+        if (board.visible) {
+            if (isExitKey(keyCode) || keyCode == KeyEvent.KEYCODE_BUTTON_R2) {
+                if (firstPress) board.close()
+            } else board.key(keyCode, firstPress)
+            return true
+        }
         if (isExitKey(keyCode)) {
             if (!firstPress) return true
             when (screen) {
@@ -531,7 +535,7 @@ class BlocksView(
                 if (!firstPress) return true
                 when (keyCode) {
                     KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
-                        homeSelection = 1 - homeSelection
+                        homeSelection = (homeSelection + if (keyCode == KeyEvent.KEYCODE_DPAD_UP) 2 else 1) % 3
                         invalidate()
                         return true
                     }
@@ -539,6 +543,8 @@ class BlocksView(
                         if (homeSelection == 0) {
                             selectedLevel = 6
                             screen = Screen.LEVEL_PICKER
+                        } else if (homeSelection == 1) {
+                            board.open()
                         } else {
                             exitApp()
                         }
@@ -767,6 +773,7 @@ class BlocksView(
     }
 
     private fun handleGamepadExit() {
+        if (board.visible) return board.close()
         if (screen != Screen.GAME) return
         if (engine?.gameOver == true) {
             goHomeFromGame()
@@ -861,6 +868,7 @@ class BlocksView(
         removeCallbacks(softDropRepeatRunnable)
         removeCallbacks(gravityRunnable)
         e.softDropStep()
+        if (e.gameOver) board.open(e)
         invalidate()
         if (!e.gameOver) postDelayed(softDropRepeatRunnable, SOFT_DROP_REPEAT_MS)
     }

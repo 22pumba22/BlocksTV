@@ -22,4 +22,16 @@
     <string name="play">ΕΝΑΡΞΗ</string>
     <string name="ui_language">GR</string>
     <string name="pause_action">ΠΑΥΣΗ</string>
+    <string name="board">ΚΑΤΑΤΑΞΗ</string>
+    <string name="nick">ΟΝΟΜΑ</string>
+    <string name="date">ΗΜΕΡΟΜΗΝΙΑ</string>
+    <string name="empty_board">Δεν υπάρχουν σκορ ακόμα</string>
+    <string name="loading_board">Φόρτωση…</string>
+    <string name="sending">Αποστολή…</string>
+    <string name="offline">Κατάταξη μη διαθέσιμη · OK επανάληψη</string>
+    <string name="published">Το σκορ δημοσιεύτηκε</string>
+    <string name="missed">Νέα κατάταξη · εκτός δεκάδας</string>
+    <string name="close_board">ΠΙΣΩ  Επιστροφή</string>
+    <string name="controls_board">↑ ↓ Γράμμα    ← → Θέση    OK Δημοσίευση online    ΠΙΣΩ Παράλειψη</string>
+    <string name="qualify">Στη δεκάδα! Διάλεξε δημόσιο ψευδώνυμο</string>
 </resources>

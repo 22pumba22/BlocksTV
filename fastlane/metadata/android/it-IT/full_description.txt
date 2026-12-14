@@ -6,7 +6,7 @@ Funzioni:
 - Punteggio, righe, livello e anteprima del prossimo pezzo
 - Controlli tramite telecomando, D-pad e stick analogico sinistro
 - Pausa, riavvio e conferma di uscita
-- Nessuna pubblicità, analisi, account o permesso di rete
+- Nessuna pubblicità, analisi o registrazione. Si gioca offline. La TOP 10 online usa Internet alla consultazione e a fine partita. Solo con conferma vengono inviati nome pubblico, punti, linee, livello e un codice casuale della partita a Cloudflare.
 
 Controlli:
 Sinistra / Destra: movimento

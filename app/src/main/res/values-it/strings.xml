@@ -22,4 +22,16 @@
     <string name="play">GIOCA</string>
     <string name="ui_language">it</string>
     <string name="pause_action">PAUSA</string>
+    <string name="board">CLASSIFICA</string>
+    <string name="nick">NOME</string>
+    <string name="date">DATA</string>
+    <string name="empty_board">Ancora nessun punteggio</string>
+    <string name="loading_board">Caricamento…</string>
+    <string name="sending">Invio…</string>
+    <string name="offline">Classifica non disponibile · OK riprova</string>
+    <string name="published">Punteggio pubblicato</string>
+    <string name="missed">Classifica aggiornata · punteggio fuori dai primi 10</string>
+    <string name="close_board">INDIETRO  Torna</string>
+    <string name="controls_board">↑ ↓ Lettera    ← → Posizione    OK Pubblica online    INDIETRO Salta</string>
+    <string name="qualify">Sei nella TOP 10! Scegli un nome pubblico</string>
 </resources>

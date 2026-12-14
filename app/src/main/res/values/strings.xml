@@ -22,4 +22,16 @@
     <string name="play">PLAY</string>
     <string name="ui_language">en</string>
     <string name="pause_action">PAUSE</string>
+    <string name="board">HIGH SCORES</string>
+    <string name="nick">NAME</string>
+    <string name="date">DATE</string>
+    <string name="empty_board">No scores yet</string>
+    <string name="loading_board">Loading…</string>
+    <string name="sending">Sending…</string>
+    <string name="offline">Leaderboard unavailable · OK retry</string>
+    <string name="published">Score published</string>
+    <string name="missed">Top 10 changed · score outside top 10</string>
+    <string name="close_board">BACK  Return</string>
+    <string name="controls_board">↑ ↓ Letter    ← → Position    OK Publish online    BACK Skip</string>
+    <string name="qualify">Top 10! Choose a public nickname</string>
 </resources>

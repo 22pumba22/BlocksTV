@@ -90,10 +90,10 @@ internal class ScorePanel(private val res: Resources) {
         val x = if (edit) 57 else 157
         val w = if (edit) 775 else 1126
         box(x,163,w,552,0xff09162d.toInt(),21,0xff2d6c9a.toInt())
-        val cols = listOf(.065,.14,.57,.73,.94).map { x+20+((w-40)*it).toInt() }
+        val cols = listOf(.065,.14,.57,.69,.875).map { x+20+((w-40)*it).toInt() }
         val widths = listOf(48, (w*.245).toInt(), (w*.15).toInt(), (w*.11).toInt(), (w*.18).toInt())
         fun cell(j: Int, y: Int, label: String, size: Int, color: Int) {
-            val align = when (j) { 0 -> Paint.Align.CENTER; 1 -> Paint.Align.LEFT; else -> Paint.Align.RIGHT }
+            val align = when (j) { 1 -> Paint.Align.LEFT; 2 -> Paint.Align.RIGHT; else -> Paint.Align.CENTER }
             text(cols[j],y,label,size,widths[j],color,align)
         }
         listOf("#",str(R.string.nick),str(R.string.score),str(R.string.lines),str(R.string.date))

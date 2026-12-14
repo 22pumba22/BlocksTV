@@ -1,0 +1,1 @@
+Intestazioni e valori delle colonne LINEE e DATA centrati in entrambe le schermate della classifica.

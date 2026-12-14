@@ -1,0 +1,1 @@
+Centered the LINES and DATE headings and values in both leaderboard views.
